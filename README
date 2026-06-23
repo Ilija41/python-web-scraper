@@ -1,0 +1,101 @@
+# AI Web Scraper
+
+Streamlit aplikacija koja skrejpuje sadržaj sa zadatog sajta pomoću Selenium-a,
+očisti HTML preko BeautifulSoup-a i koristi lokalni LLM (Ollama - Mistral) da
+iz tog sadržaja izvuče tačno onu informaciju koju korisnik traži.
+
+## Preduslovi
+
+Pre pokretanja projekta potrebno je da imate instalirano:
+
+1. **Python 3.10+** - https://www.python.org/downloads/
+2. **Google Chrome** (browser) - Selenium pokreće Chrome u pozadini.
+   `webdriver-manager` automatski preuzima odgovarajući ChromeDriver, tako da
+   ne morate ručno da ga skidate.
+3. **Ollama** - lokalni runtime za LLM modele - https://ollama.com/download
+   Nakon instalacije, u terminalu povucite Mistral model:
+
+   ```powershell
+   ollama pull mistral
+   ```
+
+   Proverite da Ollama radi (servis treba da sluša na `localhost:11434`):
+
+   ```powershell
+   ollama list
+   ```
+
+## Pokretanje projekta (Windows / PowerShell)
+
+### 1. Pozicionirajte se u folder projekta
+
+```powershell
+cd "C:\putanja\do\webscraping app"
+```
+
+### 2. Napravite virtualno okruženje
+
+```powershell
+python -m venv ai
+```
+
+> Ovo pravi folder `ai/` u kome ce biti izolovane Python biblioteke za ovaj
+> projekat.
+
+### 3. Aktivirajte virtualno okruženje
+
+```powershell
+.\ai\Scripts\activate
+```
+
+Nakon aktivacije, na pocetku linije u terminalu treba da se pojavi `(ai)`.
+
+> Ako PowerShell prijavi gresku tipa "running scripts is disabled", pokrenite
+> PowerShell kao administrator i izvrsite jednom:
+> ```powershell
+> Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+> ```
+
+### 4. Instalirajte zavisnosti
+
+```powershell
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 5. Pokrenite aplikaciju
+
+```powershell
+streamlit run main.py
+```
+
+Streamlit ce otvoriti aplikaciju u brauzeru na adresi:
+
+```
+http://localhost:8501
+```
+
+---
+
+## Korišćenje aplikacije
+
+1. U polje **"Enter the URL of the website you want to scrape"** unesite URL
+   sajta koji zelite da analizirate.
+2. Kliknite **"Scrape Site"** - aplikacija ce u pozadini otvoriti Chrome,
+   ucitati stranicu i pokupiti njen sadrzaj.
+3. U polju **"Koju bi ste informaciju zeleli da dobijete"** opisite sta tacno
+   trazite (npr. "izvuci sve cene proizvoda", "izlistaj imejl adrese", itd.).
+4. Kliknite **"Izvuci informaciju"** - Ollama (Mistral) ce obraditi tekst
+   i prikazati rezultat.
+5. Sve pretrage se cuvaju u `rezultati.txt` i mogu se preuzeti kroz dugme
+   **"Skinite rezultat"**. Istorija pretraga je dostupna u sidebar-u.
+
+---
+
+## Gašenje okruženja
+
+Kada zavrsite sa radom, virtualno okruzenje deaktivirate sa:
+
+```powershell
+deactivate
+```
